@@ -1,0 +1,31 @@
+{
+  "name": "flippingbook-scraper",
+  "version": "1.0.0",
+  "description": "CLI that archives a FlippingBook (cld.bz) publication to PDF via Puppeteer: downloads each page's hi-res raster substrate and SVG vector text layer, composes them, and merges into one PDF.",
+  "main": "src/cli.js",
+  "bin": {
+    "flipbook-scrape": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "test:screenshot": "node scripts/screenshot-page.js 1 output/page-1.png"
+  },
+  "keywords": [
+    "flippingbook",
+    "cld.bz",
+    "puppeteer",
+    "pdf",
+    "scraper",
+    "cli"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "puppeteer": "^26.3.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "pdfjs-dist": "^6.5.438"
+  }
+}
