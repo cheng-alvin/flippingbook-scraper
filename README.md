@@ -45,7 +45,9 @@ Tait's aviation.
 <br clear="right">
 
 > [!NOTE]
-> You **must purchase Bob Tait's book** inorder for the link to be obtained. The link should only be accessible by you - the authorised customer for Bob Tait's website. This utility _will work on any other Bob Tait publication on the Bob Tait Aviation Theory School_ as long as its distributed via the Flipping Book infrastructure.
+> You **must purchase Bob Tait's book** inorder for the link to be obtained. The link should only be accessible by you - the authorised customer for Bob Tait's website.
+>
+> This utility _will work on any other Bob Tait publication on the Bob Tait Aviation Theory School_ as long as its distributed via the Flipping Book infrastructure.
 
 ## Usage
 
