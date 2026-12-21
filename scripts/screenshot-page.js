@@ -1,10 +1,10 @@
 // Capture a screenshot of the flipbook page div for a given page number.
-// Usage: node scripts/screenshot-page.js [page] [outFile]
+// Usage: node scripts/screenshot-page.js [base-url] [page] [outFile]
 const puppeteer = require('puppeteer');
 
-const BASE = 'https://user-319630858.cld.bz/RPL-PPL-VOL-1-E-Text';
-const pageNum = process.argv[2] || '1';
-const outFile = process.argv[3] || `output/page-${pageNum}.png`;
+const BASE = process.argv[2] || 'https://example.cld.bz/my-publication';
+const pageNum = process.argv[3] || '1';
+const outFile = process.argv[4] || `output/page-${pageNum}.png`;
 
 (async () => {
   const browser = await puppeteer.launch({

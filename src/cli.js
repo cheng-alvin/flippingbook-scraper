@@ -17,7 +17,7 @@ vector text layer, and merging them into a single PDF.
 
 Arguments:
   <publication-url>        Any page URL of the publication, e.g.
-                           https://user-319630858.cld.bz/RPL-PPL-VOL-1-E-Text/38/
+                           https://example.cld.bz/my-publication/38/
 
 Options:
   -o, --output <file>      Output PDF path (default: output/<book-slug>.pdf)
@@ -32,8 +32,8 @@ Options:
   -h, --help               Show this help
 
 Examples:
-  flipbook-scrape https://user-319630858.cld.bz/RPL-PPL-VOL-1-E-Text/38/ -o output/book.pdf
-  flipbook-scrape https://user-319630858.cld.bz/RPL-PPL-VOL-1-E-Text/1/ --pages 1-10 -o output/sample.pdf
+  flipbook-scrape https://example.cld.bz/my-publication/38/ -o output/book.pdf
+  flipbook-scrape https://example.cld.bz/my-publication/1/ --pages 1-10 -o output/sample.pdf
 `;
 
 function parsePageSpec(spec, total) {
