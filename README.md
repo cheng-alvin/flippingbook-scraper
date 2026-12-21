@@ -29,19 +29,19 @@ from the high-resolution raster. Batches are merged with `pdf-lib`.
 
 ```bash
 npm install
-
-# Whole publication (defaults: output/<slug>.pdf, output/assets/<slug>/)
-node src/cli.js https://user-319630858.cld.bz/RPL-PPL-VOL-1-E-Text/38/
+  
+# Whole publication
+node src/cli.js <publication-url>
 
 # Page subset
-node src/cli.js https://user-319630858.cld.bz/RPL-PPL-VOL-1-E-Text/38/ \
+node src/cli.js <publication-url> \
   --pages 1-10 -o output/sample.pdf --assets output/assets/sample
 
 # Help
 node src/cli.js --help
 ```
 
-Any page URL of the publication works — the tool normalises it to the book
+Provide any page URL of the publication — the tool normalises it to the book
 root.
 
 ### Options
@@ -73,26 +73,24 @@ scripts/
   screenshot-page.js   First test: screenshot the first page div to PNG
   verify-pdf.js        Dev helper: inspect/render/extract text from a PDF (pdf.js)
 output/
-  page-1.png                   Screenshot test of the first page
-  RPL-PPL-VOL-1-E-Text.pdf     Archived publication (413 pages, ~69 MB)
-  assets/<slug>/               Cached substrates, vectors, PDF batches
+  page-1.png            Screenshot test of the first page
+  <slug>.pdf            Archived publication
+  assets/<slug>/        Cached substrates, vectors, PDF batches
 ```
 
 ## Verification
 
 ```bash
 # Render selected pages and extract text
-node scripts/verify-pdf.js output/RPL-PPL-VOL-1-E-Text.pdf \
+node scripts/verify-pdf.js <pdf-file> \
   --render 1,38,119,248,300,413 --text 38,300 --outdir output/verify
 ```
 
-Result for the bundled publication: 413 pages, A4, ~69 MB, 413 substrates +
-409 vector layers (pages 1, 119, 248, 413 are raster-only), vector text
-extracts cleanly.
+The PDF output contains selectable, searchable text extracted from the
+publication's vector layers.
 
 ## Notes
 
-- Use only with publications you own or are authorised to archive.
 - The signed CDN query captured from the viewer is short-lived (~1 hour);
   the downloader refreshes it automatically when CloudFront reports expiry.
 - FlippingBook occasionally updates its viewer; if asset paths change, check
