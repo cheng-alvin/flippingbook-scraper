@@ -4,32 +4,29 @@ A Node.js CLI that archives a **FlippingBook** (`*.cld.bz`) publication into a
 single, high-quality PDF using Puppeteer.
 
 Instead of screenshotting the viewer (low resolution, UI chrome included), it
-reconstructs each page from the same assets the viewer uses:
+reconstructs each page from the same assets the viewer uses — a high-resolution
+raster substrate underneath, a vector text layer on top — so text stays
+**vector, selectable and searchable** while images and diagrams stay crisp.
+Batches are merged with `pdf-lib` into the final PDF.
 
-1. **Raster substrate** — `common/page-html5-substrates/pageNNNN_4.jpg`
-   (1451×2050 px, the highest available quality tier `_4`).
-2. **Vector text layer** — `common/page-vectorlayers/NNNN.svg`
-   (A4 595.276×841.89 pt, real `<text>` elements with embedded WOFF fonts).
+## The Problem 
 
-Both are composited on an A4 page and printed via Chromium's PDF engine, so
-text stays **vector, selectable and searchable**, while images/diagrams come
-from the high-resolution raster. Batches are merged with `pdf-lib`.
+My Bob Tait RPL and PPL books can only be viewed online — FlippingBook ships
+them as an in-browser viewer, with no downloadable or printable copy. When I
+want to study or reference them offline, the working-around options are all
+bad: keep clicking through the viewer every time, or screen-shot page after
+page (slow, low resolution, UI chrome, no searchable text).
 
-## How it works
-
-| Step | What happens |
-|------|--------------|
-| 1. Probe viewer | Puppeteer opens `<book>/1/` and records network responses. |
-| 2. Capture signature | The viewer requests CDN assets with a CloudFront signed query (`Policy`/`Signature`/`Key-Pair-Id`). Its policy is a wildcard over `…/data/*`, so one captured query unlocks every page asset. |
-| 3. Download assets | All selected pages' JPEG substrates + SVG vector layers are downloaded in parallel (with retries, incremental caching, and automatic signature refresh if the policy expires). Missing vector layers (covers, image-only pages) are tolerated. |
-| 4. Compose PDF | Each batch of pages is rendered to PDF in Chromium at exact A4 geometry, then merged into the final PDF. |
-| 5. Verify | `scripts/verify-pdf.js` uses pdf.js to check page count/size, render pages to PNG, and extract text. |
+Exporting with this tool solves that. It pulls the viewer's own substrate and
+vector layers and rebuilds each page as PDF, so I get one local file with
+crisp images and selectable, searchable text — viewable offline, with no
+repeated screen-shotting.
 
 ## Usage
 
 ```bash
 npm install
-  
+
 # Whole publication
 node src/cli.js <publication-url>
 
@@ -61,23 +58,6 @@ root.
 Re-runs are incremental: already-downloaded assets and rendered batches are
 reused.
 
-## Project layout
-
-```
-src/
-  cli.js       Argument parsing, orchestration, progress output
-  book.js      Puppeteer viewer session: title, page count, signed CDN query, refresh
-  assets.js    Parallel asset downloader (resume, retries, signature refresh)
-  pdf.js       A4 composition (raster + SVG), batch printing, pdf-lib merge
-scripts/
-  screenshot-page.js   First test: screenshot the first page div to PNG
-  verify-pdf.js        Dev helper: inspect/render/extract text from a PDF (pdf.js)
-output/
-  page-1.png            Screenshot test of the first page
-  <slug>.pdf            Archived publication
-  assets/<slug>/        Cached substrates, vectors, PDF batches
-```
-
 ## Verification
 
 ```bash
@@ -89,10 +69,19 @@ node scripts/verify-pdf.js <pdf-file> \
 The PDF output contains selectable, searchable text extracted from the
 publication's vector layers.
 
-## Notes
+## Technical details
 
-- The signed CDN query captured from the viewer is short-lived (~1 hour);
-  the downloader refreshes it automatically when CloudFront reports expiry.
-- FlippingBook occasionally updates its viewer; if asset paths change, check
-  the network tab for the `page-html5-substrates/` and `page-vectorlayers/`
-  paths and adjust `src/assets.js`.
+The intricate internals — the viewer probe/signature pipeline, the exact
+substrate and vector-layer paths and geometry, the batch/merge process,
+project layout, and notes on signature expiry and CDN changes — are documented
+in [DETAILS.md](DETAILS.md).
+
+## Disclaimer
+
+This tool is **not** a means to access material that is not intended for public
+access. It is not designed to circumvent access controls, permissions,
+sign-in, or licensing — use it only for publications you own or are authorised
+to archive.
+
+Use at your own risk. The author provides no warranty, express or implied,
+of any kind regarding this tool, its outputs, or any consequences of its use.
